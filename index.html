@@ -1,8 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <style>
 html{color-scheme:light}
 body{margin:0}
@@ -10,10 +11,10 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <title>Santiago Fernández Finanzas</title>
-<meta name="description" content="Planeación patrimonial para personas y modelos financieros para empresas. Santiago Fernández.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta content="Planeación patrimonial para personas y modelos financieros para empresas. Santiago Fernández." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: una sola columna editorial; el "estado de cuenta" del hero a la derecha en escritorio,
    después dos bandas (Personas / Empresas) con el mismo esqueleto, y cierre con contacto. */
@@ -270,363 +271,348 @@ footer p { max-width: 70ch; }
   .curve { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.6s .2s ease-out forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 }
+.lang { font: 500 13px var(--f-num); letter-spacing: .06em; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.lang:hover { background: var(--ink); color: var(--bg); }
+.top-right { display: flex; align-items: center; gap: 20px; }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Santiago Fernández, inicio">
-      <span class="mono-mark">SF</span>
-      <span><b>Santiago Fernández</b><small>Wealth planning · Modelos financieros</small></span>
-    </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="#personas">Personas</a>
-      <a href="#empresas">Empresas</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </div>
+<div class="wrap">
+<a aria-label="Santiago Fernández, inicio" class="brand" data-en-aria-label="Santiago Fernández, home" href="#inicio">
+<span class="mono-mark">SF</span>
+<span><b>Santiago Fernández</b><small data-en="Wealth planning · Financial models">Wealth planning · Modelos financieros</small></span>
+</a>
+<div class="top-right"><nav aria-label="Secciones" class="nav" data-en-aria-label="Sections">
+<a data-en="Individuals" href="#personas">Personas</a>
+<a data-en="Businesses" href="#empresas">Empresas</a>
+<a data-en="Projects" href="#proyectos">Proyectos</a>
+<a data-en="About" href="#sobre-mi">Sobre mí</a>
+<a data-en="Contact" href="#contacto">Contacto</a>
+</nav>
+<button aria-label="Switch to English" class="lang" id="lang-toggle" type="button">EN</button></div>
+</div>
 </header>
-
 <main id="inicio">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Finanzas personales y de negocio</p>
-        <h1>Haz crecer tu patrimonio con <em>números claros</em>.</h1>
-        <p class="lead">Te ayudo a invertir con un plan, prepararte para el retiro y entender a dónde puede llegar tu dinero.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://cuanto-tendrias.streamlit.app" target="_blank" rel="noopener">Prueba la calculadora gratis <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="#contacto">Quiero mi plan</a>
-        </div>
-        <div class="flags"><span>Asesoría en línea para</span><span class="tag">AR</span><span class="tag">MX</span><span class="tag">PE</span><span class="tag">CO</span></div>
-      </div>
-
-      <figure class="statement" aria-label="Ejemplo de simulación histórica" style="margin:0">
-        <div class="row"><span class="label">Si hubieras invertido US$10,000 hace 5 años</span></div>
-        <div class="row" style="margin-top:6px"><span class="big">US$21,183</span><span class="pill">+111.8%</span></div>
-        <svg viewBox="0 0 320 120" role="img" aria-label="Curva de crecimiento de 10,000 a 21,183 dólares en cinco años">
-          <defs>
-            <linearGradient id="fillg" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" style="stop-color:var(--green);stop-opacity:.22"/>
-              <stop offset="1" style="stop-color:var(--green);stop-opacity:0"/>
-            </linearGradient>
-          </defs>
-          <g style="stroke:var(--line)" stroke-width="1">
-            <line x1="8" y1="104" x2="312" y2="104"/>
-            <line x1="8" y1="64" x2="312" y2="64" stroke-dasharray="3 4"/>
-            <line x1="8" y1="24" x2="312" y2="24" stroke-dasharray="3 4"/>
-          </g>
-          <path id="area" fill="url(#fillg)" d=""/>
-          <path id="curve" class="curve" fill="none" style="stroke:var(--green)" stroke-width="3" stroke-linecap="round" d=""/>
-          <circle id="end" r="5.5" style="fill:var(--amber)" cx="0" cy="0"/>
-          <g font-family="IBM Plex Mono, monospace" font-size="10" style="fill:var(--muted)">
-            <text x="8" y="117">2021</text>
-            <text x="312" y="117" text-anchor="end">2026</text>
-          </g>
-        </svg>
-        <dl class="ledger">
-          <div><dt>Mezcla</dt><dd>S&amp;P 500 · Oro · Bonos EE.UU.</dd></div>
-          <div><dt>Rendimiento anual compuesto</dt><dd>16.2%</dd></div>
-          <div><dt>Periodo</dt><dd>oct 2021 – oct 2026</dd></div>
-        </dl>
-        <figcaption class="fine">Simulación histórica con precios reales y la mezcla de mejor riesgo-rendimiento (Markowitz). La curva es ilustrativa del ritmo compuesto. Rendimientos pasados no garantizan rendimientos futuros.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="personas">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Para personas</p>
-          <h2>Tu dinero, con un plan.</h2>
-        </div>
-        <p>Empieza gratis viendo cómo se habría comportado tu dinero. Si quieres ir más allá, armamos juntos un plan para tus metas.</p>
-      </div>
-
-      <div class="offers">
-        <article class="offer featured">
-          <p class="eyebrow" style="color:var(--amber)">Gratis</p>
-          <h3>¿Cuánto tendrías hoy?</h3>
-          <p>Elige activos y años. La calculadora prueba miles de combinaciones y te muestra la de mejor balance entre riesgo y rendimiento.</p>
-          <div class="meta"><span>2 minutos</span><a href="https://cuanto-tendrias.streamlit.app" target="_blank" rel="noopener">Abrir calculadora →</a></div>
-        </article>
-        <article class="offer">
-          <p class="eyebrow">Plan personalizado</p>
-          <h3>Plan de inversión</h3>
-          <p>Definimos cuánto invertir, en qué y con qué riesgo, según tus ingresos, tus metas y el país donde vives.</p>
-          <div class="meta"><span>Sesión 1 a 1</span><a href="#contacto">Pedir info →</a></div>
-        </article>
-        <article class="offer">
-          <p class="eyebrow">Largo plazo</p>
-          <h3>Plan de retiro</h3>
-          <p>Calculamos cuánto necesitas para retirarte y cuánto ahorrar al mes para llegar, con escenarios conservador y optimista.</p>
-          <div class="meta"><span>Sesión 1 a 1</span><a href="#contacto">Pedir info →</a></div>
-        </article>
-      </div>
-
-      <div class="tool" aria-labelledby="tool-title">
-        <div class="tool-in">
-          <div>
-            <p class="eyebrow">Interés compuesto</p>
-            <h3 id="tool-title" style="margin-top:8px">Si ahorras cada mes…</h3>
-          </div>
-          <div class="field">
-            <label for="monthly">Ahorro mensual <output id="monthly-out" class="num">US$200</output></label>
-            <input id="monthly" type="range" min="50" max="2000" step="50" value="200">
-          </div>
-          <div class="field">
-            <label for="years">Años <output id="years-out" class="num">20</output></label>
-            <input id="years" type="range" min="1" max="40" step="1" value="20">
-          </div>
-          <div class="field">
-            <label id="rate-label">Rendimiento anual supuesto</label>
-            <div class="chips" role="group" aria-labelledby="rate-label">
-              <button type="button" class="chip" data-rate="0.05" aria-pressed="false">5%</button>
-              <button type="button" class="chip" data-rate="0.07" aria-pressed="true">7%</button>
-              <button type="button" class="chip" data-rate="0.10" aria-pressed="false">10%</button>
-            </div>
-          </div>
-        </div>
-        <div class="tool-out" aria-live="polite">
-          <span class="label" style="color:var(--muted);font-size:14px">Tendrías aproximadamente</span>
-          <span class="total" id="total">US$0</span>
-          <div class="split" aria-hidden="true"><i class="c" id="bar-c"></i><i class="g" id="bar-g"></i></div>
-          <div class="legend">
-            <div><span><i class="dot" style="background:var(--muted)"></i>Lo que tú aportaste</span><span class="num" id="contrib">US$0</span></div>
-            <div><span><i class="dot" style="background:var(--green)"></i>Lo que generó el interés</span><span class="num" id="growth">US$0</span></div>
-          </div>
-          <p class="fine">Ejemplo ilustrativo con rendimiento fijo y aportes a fin de mes. Los mercados reales suben y bajan.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="plain" id="empresas">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Para empresas y emprendedores</p>
-          <h2>Decide con un modelo, no con intuición.</h2>
-        </div>
-        <p>Modelos en Excel que conectan ventas, costos y caja, para saber cuánto capital necesitas, cuánto vale tu negocio y si un proyecto conviene.</p>
-      </div>
-
-      <div class="services">
-        <div class="service">
-          <span class="q">¿Cuánto capital necesito y cuándo?</span>
-          <h3>Modelos financieros y flujo de efectivo</h3>
-          <p>Proyecciones de 3 estados financieros con escenarios para anticipar necesidades de caja.</p>
-        </div>
-        <div class="service">
-          <span class="q">¿Cuánto vale mi negocio?</span>
-          <h3>Valuación de empresas</h3>
-          <p>Un rango de valor sustentado en supuestos y escenarios, útil para negociar con inversionistas.</p>
-        </div>
-        <div class="service">
-          <span class="q">¿Conviene abrir, ampliar o invertir?</span>
-          <h3>Evaluación de proyectos</h3>
-          <p>Rentabilidad, financiamiento, recuperación y riesgos antes de comprometer capital.</p>
-        </div>
-        <div class="service">
-          <span class="q">¿Puedo automatizar esto?</span>
-          <h3>Python y análisis cuantitativo</h3>
-          <p>Automatización de datos financieros, simulaciones y modelos de optimización.</p>
-        </div>
-      </div>
-
-      <div class="proof">
-        <div><strong>US$260M</strong><span>en escenarios de EBITDA modelados</span></div>
-        <div><strong>5 años</strong><span>de pro formas con fases de inversión en CAPEX</span></div>
-        <div><strong>Excel + Python</strong><span>modelo editable y explicación de los resultados</span></div>
-      </div>
-
-      <div class="catalog" aria-labelledby="catalog-title">
-        <div class="catalog-head">
-          <p class="eyebrow">Catálogo</p>
-          <h3 id="catalog-title">Tipos de modelos que construyo</h3>
-        </div>
-        <ol class="mtypes">
-          <li><span class="i">01</span><b>3 estados financieros</b><span>Resultados, balance y flujo conectados, con escenarios.</span></li>
-          <li><span class="i">02</span><b>Valuación DCF</b><span>Valor de tu empresa por flujos descontados y WACC.</span></li>
-          <li><span class="i">03</span><b>Fusiones y adquisiciones (M&amp;A)</b><span>Efecto de una compra o fusión en utilidades y dilución.</span></li>
-          <li><span class="i">04</span><b>Levantamiento de capital</b><span>Cuánto levantar, uso de fondos, dilución y cap table.</span></li>
-          <li><span class="i">05</span><b>Compra apalancada (LBO)</b><span>Estructura de deuda y retorno (TIR, MoM) para el inversionista.</span></li>
-          <li><span class="i">06</span><b>Suma de las partes</b><span>Valor de cada unidad de negocio por separado.</span></li>
-          <li><span class="i">07</span><b>Consolidación</b><span>Varias empresas o sucursales en un solo estado financiero.</span></li>
-          <li><span class="i">08</span><b>Presupuesto</b><span>Presupuesto anual por área y seguimiento contra lo real.</span></li>
-          <li><span class="i">09</span><b>Proyección (forecast)</b><span>Ventas, costos y caja a 12–60 meses con supuestos claros.</span></li>
-          <li><span class="i">10</span><b>Valuación de opciones</b><span>Black-Scholes y binomial para opciones y derivados.</span></li>
-        </ol>
-      </div>
-
-      <div class="b2b-ctas">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01df4bba5de2483aa6" target="_blank" rel="noopener">Contratar por Upwork <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#contacto">Escribirme directo</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="plain" id="proyectos">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Proyectos</p>
-          <h2>Así se ve el trabajo terminado.</h2>
-        </div>
-        <p>Un caso con cliente, una herramienta propia y modelos de muestra de lo que puedo construir para tu negocio.</p>
-      </div>
-
-      <div class="cases">
-        <article class="case">
-          <div class="case-media">
-            <a href="img/joyeria_p2.jpg" target="_blank" rel="noopener"><img src="img/joyeria_p2.jpg" alt="Conclusión del modelo: capital necesario, utilidad acumulada y ventas de equilibrio" loading="lazy"></a>
-            <div class="thumbs">
-              <a href="img/joyeria_p4.jpg" target="_blank" rel="noopener"><img src="img/joyeria_p4.jpg" alt="Margen por gramo de oro 10k y 14k" loading="lazy"></a>
-              <a href="img/joyeria_p6.jpg" target="_blank" rel="noopener"><img src="img/joyeria_p6.jpg" alt="Resultados a 5 años en tres escenarios" loading="lazy"></a>
-              <a href="img/joyeria_p8.jpg" target="_blank" rel="noopener"><img src="img/joyeria_p8.jpg" alt="Punto de equilibrio mensual" loading="lazy"></a>
-            </div>
-          </div>
-          <div class="case-body">
-            <div class="tag-row"><span class="kind">Cliente</span><span class="kind alt">Retail · México</span></div>
-            <h3>Joyería de oro 10k y 14k</h3>
-            <p>Modelo financiero a 5 años para abrir una joyería: inventario en gramos, IVA, flujo de efectivo, balance, punto de equilibrio y VPN/TIR en tres escenarios, con presentación de resultados.</p>
-            <div class="figs">
-              <div><strong>~45% menos</strong><span>capital inicial: con $460–540 mil en lugar de $922 mil el negocio gana lo mismo</span></div>
-              <div><strong>3</strong><span>escenarios y punto de equilibrio para fijar la meta de ventas</span></div>
-            </div>
-            <p class="fine" style="margin-top:0">Cifras en MXN. Datos del cliente presentados sin nombre.</p>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-media">
-            <a href="https://cuanto-tendrias.streamlit.app" target="_blank" rel="noopener"><img src="img/markowitz.jpg" alt="Simulador: valor final, rendimiento, volatilidad y frontera eficiente" loading="lazy"></a>
-          </div>
-          <div class="case-body">
-            <div class="tag-row"><span class="kind">Herramienta propia</span><span class="kind alt">Python</span></div>
-            <h3>Simulador de portafolio Markowitz</h3>
-            <p>App web en Python que baja precios reales, simula miles de portafolios por Monte Carlo y encuentra la mezcla con mejor relación riesgo-rendimiento (Sharpe).</p>
-            <div class="figs">
-              <div><strong>20,000</strong><span>combinaciones simuladas en la versión completa</span></div>
-              <div><strong>12</strong><span>activos: acciones, ETFs, oro, bonos y cripto</span></div>
-            </div>
-            <div class="case-links">
-              <a href="https://cuanto-tendrias.streamlit.app" target="_blank" rel="noopener">Probar la app →</a>
-              <a href="https://github.com/santiagofdzhdz-lab/markowitz-portfolio-optimization" target="_blank" rel="noopener">Ver código →</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="models">
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Modelo de muestra</span></div>
-          <h3>Valuación DCF</h3>
-          <p>Empresa pública de ropa deportiva: modelo de 3 estados, WACC por CAPM y valor terminal con tablas de sensibilidad.</p>
-          <div class="hl"><strong>US$142.4B</strong><span>valor empresa · precio implícito US$88.07</span></div>
-        </article>
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Modelo de muestra</span></div>
-          <h3>LBO + asignación del precio</h3>
-          <p>Compra apalancada con 4 tramos de deuda, cash sweep, PIK y sensibilidades de retorno por múltiplo de entrada y salida.</p>
-          <div class="hl"><strong>9.7% TIR</strong><span>1.6x MoM · deuda de 7.3x a 4.2x EBITDA</span></div>
-        </article>
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Modelo de muestra</span></div>
-          <h3>Comparables de mercado</h3>
-          <p>Múltiplos EV/Ventas, EV/EBITDA y P/E contra cuatro competidores, resumidos en un football field.</p>
-          <div class="hl"><strong>US$48–147</strong><span>rango de precio por acción (percentil 25–75)</span></div>
-        </article>
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Modelo de muestra</span></div>
-          <h3>Transacciones precedentes</h3>
-          <p>Seis adquisiciones del sector ropa y consumo con sus múltiplos y primas pagadas, comparadas con las demás metodologías.</p>
-          <div class="hl"><strong>6 deals</strong><span>múltiplos y primas de control</span></div>
-        </article>
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Modelo de muestra</span></div>
-          <h3>Agronegocio: 3 estados + DCF</h3>
-          <p>Proyecciones a 5 años con fases de inversión en CAPEX, escenarios de EBITDA y valuación por flujos descontados.</p>
-          <div class="hl"><strong>5 años</strong><span>pro forma con escenarios base, alto y bajo</span></div>
-        </article>
-        <article class="model">
-          <div class="tag-row"><span class="kind alt">Producto</span></div>
-          <h3>Flujo de caja a 13 semanas</h3>
-          <p>Plantilla para anticipar faltantes de caja semana a semana, con línea de crédito automática y seguimiento de reales.</p>
-          <div class="hl"><strong>13 semanas</strong><span>alertas de faltante y uso de crédito</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Cómo trabajamos</p>
-          <h2>Tres pasos, sin letra chiquita.</h2>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step"><span class="n">Paso 1</span><h3>Conversamos</h3><p>Me cuentas tu meta o tu decisión y revisamos la información que tienes.</p></div>
-        <div class="step"><span class="n">Paso 2</span><h3>Propuesta clara</h3><p>Recibes alcance, entregables, plazo y honorarios antes de empezar.</p></div>
-        <div class="step"><span class="n">Paso 3</span><h3>Plan o modelo listo</h3><p>Construyo el análisis y te explico cómo usarlo para decidir.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="plain" id="sobre-mi">
-    <div class="wrap about">
-      <div>
-        <p class="eyebrow">Sobre mí</p>
-        <h2>Santiago Fernández Hernández</h2>
-      </div>
-      <div>
-        <div class="text">
-          <p>Estoy lanzando una consultoría financiera para empresas y emprendedores: modelos financieros, valuación y evaluación de proyectos para que cada decisión importante tenga números detrás.</p>
-          <p>En paralelo ayudo a personas a ordenar e invertir su dinero con un plan claro, desde el primer ahorro hasta el retiro.</p>
-        </div>
-        <ul class="creds">
-          <li><span>Maestría en Ingeniería Financiera</span><span>Ibero Puebla</span></li>
-          <li><span>Financial Modeling &amp; Valuation Analyst (FMVA)</span><span>CFI</span></li>
-          <li><span>Certificación AMIB</span><span>México</span></li>
-          <li><span>Lic. en Administración de Empresas</span><span>Ibero Puebla · UCM Madrid</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contacto">
-    <div class="wrap">
-      <p class="eyebrow">Contacto</p>
-      <h2 style="margin-top:12px">Cuéntame qué quieres lograr.</h2>
-      <p>Escríbeme por donde te quede más cómodo. Te respondo para entender tu caso y proponerte los siguientes pasos.</p>
-      <div class="contact-grid">
-        <a class="c-card" href="https://www.upwork.com/freelancers/~01df4bba5de2483aa6" target="_blank" rel="noopener">
-          <small>Upwork</small><b>Contrátame</b><span class="addr">Ver perfil en Upwork</span>
-        </a>
-        <div class="c-card">
-          <small>Correo</small><b>Escríbeme</b><span class="addr" id="email">santiagofdzhdz@gmail.com</span>
-          <button type="button" class="copy" id="copy-email">Copiar correo</button>
-        </div>
-        <a class="c-card" href="https://www.linkedin.com/in/santiago-fernandez-hernandez" target="_blank" rel="noopener">
-          <small>LinkedIn</small><b>Conectemos</b><span class="addr">santiago-fernandez-hernandez</span>
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="hero">
+<div class="wrap">
+<div>
+<p class="eyebrow" data-en="Personal &amp;amp; business finance">Finanzas personales y de negocio</p>
+<h1 data-en="Grow your wealth with &lt;em&gt;clear numbers&lt;/em&gt;.">Haz crecer tu patrimonio con <em>números claros</em>.</h1>
+<p class="lead" data-en="I help you invest with a plan, prepare for retirement and see how far your money can go.">Te ayudo a invertir con un plan, prepararte para el retiro y entender a dónde puede llegar tu dinero.</p>
+<div class="ctas">
+<a class="btn btn-primary" data-en='Try the free calculator &lt;span class="arr"&gt;→&lt;/span&gt;' href="https://cuanto-tendrias.streamlit.app" rel="noopener" target="_blank">Prueba la calculadora gratis <span class="arr">→</span></a>
+<a class="btn btn-ghost" data-en="Get my plan" href="#contacto">Quiero mi plan</a>
+</div>
+<div class="flags"><span data-en="Online advisory for">Asesoría en línea para</span><span class="tag">AR</span><span class="tag">MX</span><span class="tag">PE</span><span class="tag">CO</span></div>
+</div>
+<figure aria-label="Ejemplo de simulación histórica" class="statement" data-en-aria-label="Historical simulation example" style="margin:0">
+<div class="row"><span class="label" data-en="If you had invested US$10,000 five years ago">Si hubieras invertido US$10,000 hace 5 años</span></div>
+<div class="row" style="margin-top:6px"><span class="big">US$21,183</span><span class="pill">+111.8%</span></div>
+<svg aria-label="Curva de crecimiento de 10,000 a 21,183 dólares en cinco años" data-en-aria-label="Growth curve from 10,000 to 21,183 dollars over five years" role="img" viewbox="0 0 320 120">
+<defs>
+<lineargradient id="fillg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" style="stop-color:var(--green);stop-opacity:.22"></stop>
+<stop offset="1" style="stop-color:var(--green);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<g stroke-width="1" style="stroke:var(--line)">
+<line x1="8" x2="312" y1="104" y2="104"></line>
+<line stroke-dasharray="3 4" x1="8" x2="312" y1="64" y2="64"></line>
+<line stroke-dasharray="3 4" x1="8" x2="312" y1="24" y2="24"></line>
+</g>
+<path d="" fill="url(#fillg)" id="area"></path>
+<path class="curve" d="" fill="none" id="curve" stroke-linecap="round" stroke-width="3" style="stroke:var(--green)"></path>
+<circle cx="0" cy="0" id="end" r="5.5" style="fill:var(--amber)"></circle>
+<g font-family="IBM Plex Mono, monospace" font-size="10" style="fill:var(--muted)">
+<text x="8" y="117">2021</text>
+<text text-anchor="end" x="312" y="117">2026</text>
+</g>
+</svg>
+<dl class="ledger">
+<div><dt data-en="Mix">Mezcla</dt><dd data-en="S&amp;amp;P 500 · Gold · US Treasuries">S&amp;P 500 · Oro · Bonos EE.UU.</dd></div>
+<div><dt data-en="Compound annual return">Rendimiento anual compuesto</dt><dd>16.2%</dd></div>
+<div><dt data-en="Period">Periodo</dt><dd data-en="Oct 2021 – Oct 2026">oct 2021 – oct 2026</dd></div>
+</dl>
+<figcaption class="fine" data-en="Historical simulation with real prices and the best risk-return mix (Markowitz). The curve illustrates the compound pace. Past performance does not guarantee future results.">Simulación histórica con precios reales y la mezcla de mejor riesgo-rendimiento (Markowitz). La curva es ilustrativa del ritmo compuesto. Rendimientos pasados no garantizan rendimientos futuros.</figcaption>
+</figure>
+</div>
+</section>
+<section class="band" id="personas">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow" data-en="For individuals">Para personas</p>
+<h2 data-en="Your money, with a plan.">Tu dinero, con un plan.</h2>
+</div>
+<p data-en="Start for free by seeing how your money would have performed. If you want to go further, we build a plan for your goals together.">Empieza gratis viendo cómo se habría comportado tu dinero. Si quieres ir más allá, armamos juntos un plan para tus metas.</p>
+</div>
+<div class="offers">
+<article class="offer featured">
+<p class="eyebrow" data-en="Free" style="color:var(--amber)">Gratis</p>
+<h3 data-en="How much would you have today?">¿Cuánto tendrías hoy?</h3>
+<p data-en="Pick assets and years. The calculator tests thousands of combinations and shows you the one with the best balance of risk and return.">Elige activos y años. La calculadora prueba miles de combinaciones y te muestra la de mejor balance entre riesgo y rendimiento.</p>
+<div class="meta"><span data-en="2 minutes">2 minutos</span><a data-en="Open calculator →" href="https://cuanto-tendrias.streamlit.app" rel="noopener" target="_blank">Abrir calculadora →</a></div>
+</article>
+<article class="offer">
+<p class="eyebrow" data-en="Custom plan">Plan personalizado</p>
+<h3 data-en="Investment plan">Plan de inversión</h3>
+<p data-en="We define how much to invest, in what and with how much risk, based on your income, your goals and the country you live in.">Definimos cuánto invertir, en qué y con qué riesgo, según tus ingresos, tus metas y el país donde vives.</p>
+<div class="meta"><span data-en="1-on-1 session">Sesión 1 a 1</span><a data-en="Ask for info →" href="#contacto">Pedir info →</a></div>
+</article>
+<article class="offer">
+<p class="eyebrow" data-en="Long term">Largo plazo</p>
+<h3 data-en="Retirement plan">Plan de retiro</h3>
+<p data-en="We calculate how much you need to retire and how much to save each month to get there, with conservative and optimistic scenarios.">Calculamos cuánto necesitas para retirarte y cuánto ahorrar al mes para llegar, con escenarios conservador y optimista.</p>
+<div class="meta"><span data-en="1-on-1 session">Sesión 1 a 1</span><a data-en="Ask for info →" href="#contacto">Pedir info →</a></div>
+</article>
+</div>
+<div aria-labelledby="tool-title" class="tool">
+<div class="tool-in">
+<div>
+<p class="eyebrow" data-en="Compound interest">Interés compuesto</p>
+<h3 data-en="If you save every month…" id="tool-title" style="margin-top:8px">Si ahorras cada mes…</h3>
+</div>
+<div class="field">
+<label data-en='Monthly savings &lt;output class="num" id="monthly-out"&gt;US$200&lt;/output&gt;' for="monthly">Ahorro mensual <output class="num" id="monthly-out">US$200</output></label>
+<input id="monthly" max="2000" min="50" step="50" type="range" value="200"/>
+</div>
+<div class="field">
+<label data-en='Years &lt;output class="num" id="years-out"&gt;20&lt;/output&gt;' for="years">Años <output class="num" id="years-out">20</output></label>
+<input id="years" max="40" min="1" step="1" type="range" value="20"/>
+</div>
+<div class="field">
+<label data-en="Assumed annual return" id="rate-label">Rendimiento anual supuesto</label>
+<div aria-labelledby="rate-label" class="chips" role="group">
+<button aria-pressed="false" class="chip" data-rate="0.05" type="button">5%</button>
+<button aria-pressed="true" class="chip" data-rate="0.07" type="button">7%</button>
+<button aria-pressed="false" class="chip" data-rate="0.10" type="button">10%</button>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="tool-out">
+<span class="label" data-en="You would have about" style="color:var(--muted);font-size:14px">Tendrías aproximadamente</span>
+<span class="total" id="total">US$0</span>
+<div aria-hidden="true" class="split"><i class="c" id="bar-c"></i><i class="g" id="bar-g"></i></div>
+<div class="legend">
+<div><span data-en='&lt;i class="dot" style="background:var(--muted)"&gt;&lt;/i&gt;What you put in'><i class="dot" style="background:var(--muted)"></i>Lo que tú aportaste</span><span class="num" id="contrib">US$0</span></div>
+<div><span data-en='&lt;i class="dot" style="background:var(--green)"&gt;&lt;/i&gt;What interest earned'><i class="dot" style="background:var(--green)"></i>Lo que generó el interés</span><span class="num" id="growth">US$0</span></div>
+</div>
+<p class="fine" data-en="Illustrative example with a fixed return and end-of-month contributions. Real markets go up and down.">Ejemplo ilustrativo con rendimiento fijo y aportes a fin de mes. Los mercados reales suben y bajan.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="plain" id="empresas">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow" data-en="For businesses and founders">Para empresas y emprendedores</p>
+<h2 data-en="Decide with a model, not a hunch.">Decide con un modelo, no con intuición.</h2>
+</div>
+<p data-en="Excel models that link sales, costs and cash, so you know how much capital you need, what your business is worth and whether a project pays off.">Modelos en Excel que conectan ventas, costos y caja, para saber cuánto capital necesitas, cuánto vale tu negocio y si un proyecto conviene.</p>
+</div>
+<div class="services">
+<div class="service">
+<span class="q" data-en="How much capital do I need, and when?">¿Cuánto capital necesito y cuándo?</span>
+<h3 data-en="Financial models and cash flow">Modelos financieros y flujo de efectivo</h3>
+<p data-en="3-statement projections with scenarios to anticipate cash needs.">Proyecciones de 3 estados financieros con escenarios para anticipar necesidades de caja.</p>
+</div>
+<div class="service">
+<span class="q" data-en="What is my business worth?">¿Cuánto vale mi negocio?</span>
+<h3 data-en="Business valuation">Valuación de empresas</h3>
+<p data-en="A value range backed by assumptions and scenarios, useful for negotiating with investors.">Un rango de valor sustentado en supuestos y escenarios, útil para negociar con inversionistas.</p>
+</div>
+<div class="service">
+<span class="q" data-en="Should I open, expand or invest?">¿Conviene abrir, ampliar o invertir?</span>
+<h3 data-en="Project evaluation">Evaluación de proyectos</h3>
+<p data-en="Profitability, financing, payback and risks before committing capital.">Rentabilidad, financiamiento, recuperación y riesgos antes de comprometer capital.</p>
+</div>
+<div class="service">
+<span class="q" data-en="Can I automate this?">¿Puedo automatizar esto?</span>
+<h3 data-en="Python and quantitative analysis">Python y análisis cuantitativo</h3>
+<p data-en="Financial data automation, simulations and optimization models.">Automatización de datos financieros, simulaciones y modelos de optimización.</p>
+</div>
+</div>
+<div class="proof">
+<div><strong>US$260M</strong><span data-en="in modeled EBITDA scenarios">en escenarios de EBITDA modelados</span></div>
+<div><strong data-en="5 years">5 años</strong><span data-en="of pro formas with phased CAPEX">de pro formas con fases de inversión en CAPEX</span></div>
+<div><strong>Excel + Python</strong><span data-en="editable model plus a walkthrough of the results">modelo editable y explicación de los resultados</span></div>
+</div>
+<div aria-labelledby="catalog-title" class="catalog">
+<div class="catalog-head">
+<p class="eyebrow" data-en="Catalog">Catálogo</p>
+<h3 data-en="Types of models I build" id="catalog-title">Tipos de modelos que construyo</h3>
+</div>
+<ol class="mtypes">
+<li><span class="i">01</span><b data-en="3-statement model">3 estados financieros</b><span data-en="Linked income statement, balance sheet and cash flow, with scenarios.">Resultados, balance y flujo conectados, con escenarios.</span></li>
+<li><span class="i">02</span><b data-en="DCF valuation">Valuación DCF</b><span data-en="Your company's value from discounted cash flows and WACC.">Valor de tu empresa por flujos descontados y WACC.</span></li>
+<li><span class="i">03</span><b data-en="Mergers &amp;amp; acquisitions (M&amp;amp;A)">Fusiones y adquisiciones (M&amp;A)</b><span data-en="Impact of an acquisition or merger on earnings and dilution.">Efecto de una compra o fusión en utilidades y dilución.</span></li>
+<li><span class="i">04</span><b data-en="Capital raising">Levantamiento de capital</b><span data-en="How much to raise, use of funds, dilution and cap table.">Cuánto levantar, uso de fondos, dilución y cap table.</span></li>
+<li><span class="i">05</span><b data-en="Leveraged buyout (LBO)">Compra apalancada (LBO)</b><span data-en="Debt structure and investor returns (IRR, MoM).">Estructura de deuda y retorno (TIR, MoM) para el inversionista.</span></li>
+<li><span class="i">06</span><b data-en="Sum of the parts">Suma de las partes</b><span data-en="Value of each business unit on its own.">Valor de cada unidad de negocio por separado.</span></li>
+<li><span class="i">07</span><b data-en="Consolidation">Consolidación</b><span data-en="Several companies or branches in one set of financials.">Varias empresas o sucursales en un solo estado financiero.</span></li>
+<li><span class="i">08</span><b data-en="Budget">Presupuesto</b><span data-en="Annual budget by department, tracked against actuals.">Presupuesto anual por área y seguimiento contra lo real.</span></li>
+<li><span class="i">09</span><b data-en="Forecast">Proyección (forecast)</b><span data-en="Sales, costs and cash over 12–60 months with clear assumptions.">Ventas, costos y caja a 12–60 meses con supuestos claros.</span></li>
+<li><span class="i">10</span><b data-en="Option valuation">Valuación de opciones</b><span data-en="Black-Scholes and binomial for options and derivatives.">Black-Scholes y binomial para opciones y derivados.</span></li>
+</ol>
+</div>
+<div class="b2b-ctas">
+<a class="btn btn-primary" data-en='Hire me on Upwork &lt;span class="arr"&gt;→&lt;/span&gt;' href="https://www.upwork.com/freelancers/~01df4bba5de2483aa6" rel="noopener" target="_blank">Contratar por Upwork <span class="arr">→</span></a>
+<a class="btn btn-ghost" data-en="Message me directly" href="#contacto">Escribirme directo</a>
+</div>
+</div>
+</section>
+<section class="plain" id="proyectos">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow" data-en="Projects">Proyectos</p>
+<h2 data-en="This is what finished work looks like.">Así se ve el trabajo terminado.</h2>
+</div>
+<p data-en="A client case, a tool I built and sample models of what I can build for your business.">Un caso con cliente, una herramienta propia y modelos de muestra de lo que puedo construir para tu negocio.</p>
+</div>
+<div class="cases">
+<article class="case">
+<div class="case-media">
+<a href="img/joyeria_p2.jpg" rel="noopener" target="_blank"><img alt="Conclusión del modelo: capital necesario, utilidad acumulada y ventas de equilibrio" data-en-alt="Model takeaway: capital needed, cumulative profit and breakeven sales" loading="lazy" src="img/joyeria_p2.jpg"/></a>
+<div class="thumbs">
+<a href="img/joyeria_p4.jpg" rel="noopener" target="_blank"><img alt="Margen por gramo de oro 10k y 14k" data-en-alt="Margin per gram of 10k and 14k gold" loading="lazy" src="img/joyeria_p4.jpg"/></a>
+<a href="img/joyeria_p6.jpg" rel="noopener" target="_blank"><img alt="Resultados a 5 años en tres escenarios" data-en-alt="5-year results in three scenarios" loading="lazy" src="img/joyeria_p6.jpg"/></a>
+<a href="img/joyeria_p8.jpg" rel="noopener" target="_blank"><img alt="Punto de equilibrio mensual" data-en-alt="Monthly breakeven" loading="lazy" src="img/joyeria_p8.jpg"/></a>
+</div>
+</div>
+<div class="case-body">
+<div class="tag-row"><span class="kind" data-en="Client">Cliente</span><span class="kind alt" data-en="Retail · Mexico">Retail · México</span></div>
+<h3 data-en="10k and 14k gold jewelry store">Joyería de oro 10k y 14k</h3>
+<p data-en="5-year financial model to open a jewelry store: inventory in grams, VAT, cash flow, balance sheet, breakeven and NPV/IRR in three scenarios, with a results presentation.">Modelo financiero a 5 años para abrir una joyería: inventario en gramos, IVA, flujo de efectivo, balance, punto de equilibrio y VPN/TIR en tres escenarios, con presentación de resultados.</p>
+<div class="figs">
+<div><strong data-en="~45% less">~45% menos</strong><span data-en="starting capital: with $460–540k instead of $922k the business earns the same">capital inicial: con $460–540 mil en lugar de $922 mil el negocio gana lo mismo</span></div>
+<div><strong>3</strong><span data-en="scenarios plus breakeven to set the sales target">escenarios y punto de equilibrio para fijar la meta de ventas</span></div>
+</div>
+<p class="fine" data-en="Figures in MXN. Client shown anonymously." style="margin-top:0">Cifras en MXN. Datos del cliente presentados sin nombre.</p>
+</div>
+</article>
+<article class="case">
+<div class="case-media">
+<a href="https://cuanto-tendrias.streamlit.app" rel="noopener" target="_blank"><img alt="Simulador: valor final, rendimiento, volatilidad y frontera eficiente" data-en-alt="Simulator: final value, return, volatility and efficient frontier" loading="lazy" src="img/markowitz.jpg"/></a>
+</div>
+<div class="case-body">
+<div class="tag-row"><span class="kind" data-en="Own tool">Herramienta propia</span><span class="kind alt">Python</span></div>
+<h3 data-en="Markowitz portfolio simulator">Simulador de portafolio Markowitz</h3>
+<p data-en="Python web app that pulls real prices, simulates thousands of portfolios via Monte Carlo and finds the mix with the best risk-return ratio (Sharpe).">App web en Python que baja precios reales, simula miles de portafolios por Monte Carlo y encuentra la mezcla con mejor relación riesgo-rendimiento (Sharpe).</p>
+<div class="figs">
+<div><strong>20,000</strong><span data-en="combinations simulated in the full version">combinaciones simuladas en la versión completa</span></div>
+<div><strong>12</strong><span data-en="assets: stocks, ETFs, gold, bonds and crypto">activos: acciones, ETFs, oro, bonos y cripto</span></div>
+</div>
+<div class="case-links">
+<a data-en="Try the app →" href="https://cuanto-tendrias.streamlit.app" rel="noopener" target="_blank">Probar la app →</a>
+<a data-en="View code →" href="https://github.com/santiagofdzhdz-lab/markowitz-portfolio-optimization" rel="noopener" target="_blank">Ver código →</a>
+</div>
+</div>
+</article>
+</div>
+<div class="models">
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Sample model">Modelo de muestra</span></div>
+<h3 data-en="DCF valuation">Valuación DCF</h3>
+<p data-en="Public sportswear company: 3-statement model, CAPM-based WACC and terminal value with sensitivity tables.">Empresa pública de ropa deportiva: modelo de 3 estados, WACC por CAPM y valor terminal con tablas de sensibilidad.</p>
+<div class="hl"><strong>US$142.4B</strong><span data-en="enterprise value · implied price US$88.07">valor empresa · precio implícito US$88.07</span></div>
+</article>
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Sample model">Modelo de muestra</span></div>
+<h3 data-en="LBO + purchase price allocation">LBO + asignación del precio</h3>
+<p data-en="Leveraged buyout with 4 debt tranches, cash sweep, PIK and return sensitivities by entry and exit multiple.">Compra apalancada con 4 tramos de deuda, cash sweep, PIK y sensibilidades de retorno por múltiplo de entrada y salida.</p>
+<div class="hl"><strong data-en="9.7% IRR">9.7% TIR</strong><span data-en="1.6x MoM · debt from 7.3x to 4.2x EBITDA">1.6x MoM · deuda de 7.3x a 4.2x EBITDA</span></div>
+</article>
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Sample model">Modelo de muestra</span></div>
+<h3 data-en="Trading comparables">Comparables de mercado</h3>
+<p data-en="EV/Sales, EV/EBITDA and P/E multiples against four peers, summarized in a football field.">Múltiplos EV/Ventas, EV/EBITDA y P/E contra cuatro competidores, resumidos en un football field.</p>
+<div class="hl"><strong>US$48–147</strong><span data-en="price-per-share range (25th–75th percentile)">rango de precio por acción (percentil 25–75)</span></div>
+</article>
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Sample model">Modelo de muestra</span></div>
+<h3 data-en="Precedent transactions">Transacciones precedentes</h3>
+<p data-en="Six apparel and consumer acquisitions with their multiples and premiums paid, compared with the other methods.">Seis adquisiciones del sector ropa y consumo con sus múltiplos y primas pagadas, comparadas con las demás metodologías.</p>
+<div class="hl"><strong>6 deals</strong><span data-en="multiples and control premiums">múltiplos y primas de control</span></div>
+</article>
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Sample model">Modelo de muestra</span></div>
+<h3 data-en="Agribusiness: 3 statements + DCF">Agronegocio: 3 estados + DCF</h3>
+<p data-en="5-year projections with phased CAPEX, EBITDA scenarios and discounted cash flow valuation.">Proyecciones a 5 años con fases de inversión en CAPEX, escenarios de EBITDA y valuación por flujos descontados.</p>
+<div class="hl"><strong data-en="5 years">5 años</strong><span data-en="pro forma with base, upside and downside cases">pro forma con escenarios base, alto y bajo</span></div>
+</article>
+<article class="model">
+<div class="tag-row"><span class="kind alt" data-en="Product">Producto</span></div>
+<h3 data-en="13-week cash flow">Flujo de caja a 13 semanas</h3>
+<p data-en="Template to spot cash shortfalls week by week, with an automatic credit line and actuals tracking.">Plantilla para anticipar faltantes de caja semana a semana, con línea de crédito automática y seguimiento de reales.</p>
+<div class="hl"><strong data-en="13 weeks">13 semanas</strong><span data-en="shortfall alerts and credit usage">alertas de faltante y uso de crédito</span></div>
+</article>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow" data-en="How we work">Cómo trabajamos</p>
+<h2 data-en="Three steps, no fine print.">Tres pasos, sin letra chiquita.</h2>
+</div>
+</div>
+<div class="steps">
+<div class="step"><span class="n" data-en="Step 1">Paso 1</span><h3 data-en="We talk">Conversamos</h3><p data-en="You tell me your goal or decision and we review the information you have.">Me cuentas tu meta o tu decisión y revisamos la información que tienes.</p></div>
+<div class="step"><span class="n" data-en="Step 2">Paso 2</span><h3 data-en="Clear proposal">Propuesta clara</h3><p data-en="You get scope, deliverables, timeline and fees before we start.">Recibes alcance, entregables, plazo y honorarios antes de empezar.</p></div>
+<div class="step"><span class="n" data-en="Step 3">Paso 3</span><h3 data-en="Plan or model delivered">Plan o modelo listo</h3><p data-en="I build the analysis and show you how to use it to decide.">Construyo el análisis y te explico cómo usarlo para decidir.</p></div>
+</div>
+</div>
+</section>
+<section class="plain" id="sobre-mi">
+<div class="wrap about">
+<div>
+<p class="eyebrow" data-en="About">Sobre mí</p>
+<h2>Santiago Fernández Hernández</h2>
+</div>
+<div>
+<div class="text">
+<p data-en="I'm launching a financial consultancy for businesses and founders: financial models, valuation and project evaluation, so every major decision has numbers behind it.">Estoy lanzando una consultoría financiera para empresas y emprendedores: modelos financieros, valuación y evaluación de proyectos para que cada decisión importante tenga números detrás.</p>
+<p data-en="I also help individuals organize and invest their money with a clear plan, from their first savings to retirement.">En paralelo ayudo a personas a ordenar e invertir su dinero con un plan claro, desde el primer ahorro hasta el retiro.</p>
+</div>
+<ul class="creds">
+<li><span data-en="Master's in Financial Engineering">Maestría en Ingeniería Financiera</span><span>Ibero Puebla</span></li>
+<li><span>Financial Modeling &amp; Valuation Analyst (FMVA)</span><span>CFI</span></li>
+<li><span data-en="AMIB certification">Certificación AMIB</span><span data-en="Mexico">México</span></li>
+<li><span data-en="BBA, Business Administration">Lic. en Administración de Empresas</span><span>Ibero Puebla · UCM Madrid</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="contact" id="contacto">
+<div class="wrap">
+<p class="eyebrow" data-en="Contact">Contacto</p>
+<h2 data-en="Tell me what you want to achieve." style="margin-top:12px">Cuéntame qué quieres lograr.</h2>
+<p data-en="Reach out wherever is easiest for you. I'll get back to you to understand your case and suggest next steps.">Escríbeme por donde te quede más cómodo. Te respondo para entender tu caso y proponerte los siguientes pasos.</p>
+<div class="contact-grid">
+<a class="c-card" href="https://www.upwork.com/freelancers/~01df4bba5de2483aa6" rel="noopener" target="_blank">
+<small>Upwork</small><b data-en="Hire me">Contrátame</b><span class="addr" data-en="View Upwork profile">Ver perfil en Upwork</span>
+</a>
+<div class="c-card">
+<small data-en="Email">Correo</small><b data-en="Write to me">Escríbeme</b><span class="addr" id="email">santiagofdzhdz@gmail.com</span>
+<button class="copy" data-en="Copy email" id="copy-email" type="button">Copiar correo</button>
+</div>
+<a class="c-card" href="https://www.linkedin.com/in/santiago-fernandez-hernandez" rel="noopener" target="_blank">
+<small>LinkedIn</small><b data-en="Let's connect">Conectemos</b><span class="addr">santiago-fernandez-hernandez</span>
+</a>
+</div>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>© 2026 Santiago Fernández</span>
-    <p>Contenido y herramientas con fines educativos. No constituye recomendación de inversión personalizada. Rendimientos pasados no garantizan rendimientos futuros.</p>
-  </div>
+<div class="wrap">
+<span>© 2026 Santiago Fernández</span>
+<p data-en="Content and tools for educational purposes. Not personalized investment advice. Past performance does not guarantee future results.">Contenido y herramientas con fines educativos. No constituye recomendación de inversión personalizada. Rendimientos pasados no garantizan rendimientos futuros.</p>
+</div>
 </footer>
-
 <script>
 (function () {
   // Curva del hero: crecimiento compuesto de 10,000 a 21,183 en 5 años
@@ -677,6 +663,44 @@ footer p { max-width: 70ch; }
   });
   calc();
 
+  // Idioma / Language
+  var APP = 'https://cuanto-tendrias.streamlit.app';
+  var META = {
+    es: { title: 'Santiago Fernández Finanzas', desc: 'Planeación patrimonial para personas y modelos financieros para empresas. Santiago Fernández.' },
+    en: { title: 'Santiago Fernández Finance', desc: 'Wealth planning for individuals and financial models for businesses. Santiago Fernández.' }
+  };
+  var lang = 'es';
+  function setLang(l) {
+    lang = l;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll('[data-en-alt]').forEach(function (el) {
+      if (el.dataset.esAlt === undefined) el.dataset.esAlt = el.alt;
+      el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.esAlt;
+    });
+    document.querySelectorAll('[data-en-aria-label]').forEach(function (el) {
+      if (el.dataset.esAriaLabel === undefined) el.dataset.esAriaLabel = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', l === 'en' ? el.dataset.enAriaLabel : el.dataset.esAriaLabel);
+    });
+    document.querySelectorAll('a[href^="' + APP + '"]').forEach(function (a) { a.href = APP + '/?lang=' + l; });
+    document.documentElement.lang = l;
+    document.title = META[l].title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.content = META[l].desc;
+    var t = document.getElementById('lang-toggle');
+    t.textContent = l === 'en' ? 'ES' : 'EN';
+    t.setAttribute('aria-label', l === 'en' ? 'Cambiar a español' : 'Switch to English');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    calc();
+  }
+  var initial = null;
+  try { initial = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (initial !== 'en' && initial !== 'es') { try { initial = localStorage.getItem('lang'); } catch (e) { initial = null; } }
+  if (initial !== 'en' && initial !== 'es') { initial = /^es\b/i.test(navigator.language || '') ? 'es' : 'en'; }
+  setLang(initial);
+  document.getElementById('lang-toggle').addEventListener('click', function () { setLang(lang === 'en' ? 'es' : 'en'); });
+
   // Copiar correo
   var btn = document.getElementById('copy-email');
   btn.addEventListener('click', function () {
@@ -684,10 +708,10 @@ footer p { max-width: 70ch; }
     function selectIt() {
       var range = document.createRange(); range.selectNodeContents(document.getElementById('email'));
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      btn.textContent = 'Selecciónalo y copia';
+      btn.textContent = lang === 'en' ? 'Select it and copy' : 'Selecciónalo y copia';
     }
     try {
-      navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copiado'; }, selectIt);
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = lang === 'en' ? 'Copied' : 'Copiado'; }, selectIt);
     } catch (e) { selectIt(); }
   });
 })();
